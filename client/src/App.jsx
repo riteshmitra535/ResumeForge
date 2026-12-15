@@ -8,7 +8,6 @@ import AtsCheck from './pages/AtsCheck.jsx';
 import CoverLetterEditor from './pages/CoverLetterEditor.jsx';
 import Profile from './pages/Profile.jsx';
 import PrintResume from './pages/PrintResume.jsx';
-// import ComingSoon from './pages/ComingSoon.jsx';
 import ProtectedRoute from './components/auth/ProtectedRoute.jsx';
 import GuestRoute from './components/auth/GuestRoute.jsx';
 
@@ -35,7 +34,7 @@ export default function App() {
         <Route path="/profile" element={<Profile />} />
       </Route>
 
-      <Route path="*" element={<ComingSoon title="Page not found" />} />
+      
     </Routes>
   );
 }
