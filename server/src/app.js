@@ -24,10 +24,19 @@ if (production) app.set('trust proxy', 1);
 app.use(helmet());
 
 // Only allow our frontend(s) to call the API from a browser
-const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
-  .split(',')
-  .map((origin) => origin.trim().replace(/\/$/, ''));
-app.use(cors({ origin: allowedOrigins }));
+
+const allowedOrigins = [
+  'http://localhost:5173',
+  'https://resume-forge-dun-nu.vercel.app',
+  'https://resume-forge-kvzhgbdln-riteshmitra535s-projects.vercel.app',
+];
+
+app.use(cors({
+  origin: allowedOrigins,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+}));
+
 
 // Parse JSON bodies (with a size limit)
 app.use(express.json({ limit: '1mb' }));
