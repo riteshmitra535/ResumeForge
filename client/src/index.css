@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white font-sans text-slate-900 antialiased;
+  }
+  /* Keeps anchored sections from hiding under the sticky navbar */
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+}
